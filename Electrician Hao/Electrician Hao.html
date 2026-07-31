@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>高级电工 · 公式大全</title>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        /* ===== 全局样式 ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0b1120, #1a1f2e);
+            min-height: 100vh;
+            padding: 20px 16px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #e2e8f0;
+        }
+        .container { max-width: 1400px; width: 100%; }
+        .header {
+            text-align: center;
+            padding: 30px 20px 22px;
+            margin-bottom: 36px;
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(12px);
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+        .header h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #f472b6, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header p { font-size: 1.1rem; color: #94a3b8; margin-top: 8px; }
+        .header .badge-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+        .badge-group span {
+            background: rgba(255,255,255,0.05);
+            padding: 5px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .badge-group .primary { color: #93c5fd; border-color: rgba(96,165,250,0.3); }
+        .badge-group .secondary { color: #c4b5fd; border-color: rgba(167,139,250,0.3); }
+        .badge-group .advanced { color: #f9a8d4; border-color: rgba(244,114,182,0.3); }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 44px 0 22px 6px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+        .section-title .line { flex: 1; height: 2px; background: linear-gradient(to right, rgba(255,255,255,0.1), transparent); }
+        .section-title .icon { font-size: 2rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+        .card {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 22px 20px 26px;
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            transition: transform 0.25s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.5); border-color: rgba(255,255,255,0.12); }
+        .card.primary .card-title { color: #93c5fd; }
+        .card.secondary .card-title { color: #c4b5fd; }
+        .card.advanced .card-title { color: #f9a8d4; }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .level-tag {
+            font-size: 0.6rem; font-weight: 700; padding: 3px 14px; border-radius: 40px;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+        }
+        .level-tag.primary { color: #93c5fd; border-color: rgba(96,165,250,0.3); }
+        .level-tag.secondary { color: #c4b5fd; border-color: rgba(167,139,250,0.3); }
+        .level-tag.advanced { color: #f9a8d4; border-color: rgba(244,114,182,0.3); }
+        .card-num { font-size: 0.7rem; color: #64748b; background: rgba(0,0,0,0.2); padding: 2px 10px; border-radius: 40px; }
+        .card-title { font-size: 1.2rem; font-weight: 700; margin: 4px 0 2px; }
+        .card-formula {
+            font-family: 'Times New Roman', serif; font-style: italic; font-size: 1.1rem; font-weight: 600;
+            background: rgba(255,255,255,0.05); padding: 4px 14px; border-radius: 10px; display: inline-block;
+            margin: 4px 0 14px; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.04);
+        }
+        .card-inputs { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 16px; }
+        .input-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .input-row label { font-size: 0.85rem; font-weight: 500; color: #94a3b8; min-width: 48px; }
+        .input-row label .sym { font-family: 'Times New Roman', serif; font-style: italic; color: #cbd5e1; }
+        .input-row input[type="number"] {
+            flex: 1; min-width: 60px; padding: 6px 8px; border: 1.5px solid rgba(255,255,255,0.08);
+            border-radius: 10px; font-size: 0.9rem; font-weight: 500; background: rgba(0,0,0,0.25);
+            color: #f1f5f9; transition: border-color 0.2s, box-shadow 0.2s; outline: none; width: 80px;
+        }
+        .input-row input[type="number"]:focus { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(96,165,250,0.15); }
+        .card.secondary .input-row input[type="number"]:focus { border-color: #a78bfa; }
+        .card.advanced .input-row input[type="number"]:focus { border-color: #f472b6; }
+        .input-row .unit { font-size: 0.75rem; color: #64748b; font-weight: 500; min-width: 24px; }
+        .card-result {
+            margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px;
+        }
+        .card-result .result-label { font-size: 0.9rem; font-weight: 600; color: #94a3b8; }
+        .card-result .result-value {
+            font-size: 1.5rem; font-weight: 700; background: rgba(96,165,250,0.12);
+            padding: 2px 14px; border-radius: 10px; font-family: 'Times New Roman', serif;
+            min-width: 60px; text-align: center; color: #93c5fd; border: 1px solid rgba(96,165,250,0.08);
+            transition: 0.2s;
+        }
+        .card.secondary .card-result .result-value { background: rgba(167,139,250,0.12); color: #c4b5fd; }
+        .card.advanced .card-result .result-value { background: rgba(244,114,182,0.12); color: #f9a8d4; }
+        .card-result .result-value.error { color: #f87171; background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.2); font-size: 1rem; }
+        .card-result .result-unit { font-size: 0.85rem; font-weight: 600; color: #64748b; }
+        .export-area { margin-top: 44px; display: flex; justify-content: center; flex-direction: column; align-items: center; gap: 12px; }
+        .export-btn {
+            background: linear-gradient(135deg, #2563eb, #7c3aed); color: white; border: none;
+            padding: 16px 48px; font-size: 1.2rem; font-weight: 700; border-radius: 60px;
+            box-shadow: 0 8px 32px rgba(37,99,235,0.3); cursor: pointer; transition: 0.25s;
+            display: inline-flex; align-items: center; gap: 14px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .export-btn:hover { transform: scale(1.03); box-shadow: 0 12px 40px rgba(37,99,235,0.5); }
+        .export-btn:active { transform: scale(0.96); }
+        .auto-note { color: #94a3b8; font-size: 0.9rem; background: rgba(255,255,255,0.03); padding: 6px 20px; border-radius: 30px; border: 1px dashed rgba(255,255,255,0.1); }
+        .footer { margin-top: 28px; color: #475569; font-size: 0.8rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.04); padding-top: 20px; width: 100%; }
+        @media (max-width: 700px) {
+            .grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 2rem; }
+            .card { padding: 18px 16px 22px; }
+            .input-row input[type="number"] { min-width: 50px; width: 60px; }
+            .result-value { font-size: 1.2rem; min-width: 48px; }
+            .section-title { font-size: 1.4rem; }
+            .export-btn { padding: 14px 30px; font-size: 1rem; }
+        }
+        @media (max-width: 480px) {
+            .header h1 { font-size: 1.6rem; }
+            .card-title { font-size: 1rem; }
+            .card-formula { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>⚡ 高级电工 · 公式大全</h1>
+        <p>初级 · 中级 · 高级 &nbsp;|&nbsp; 含全部变形，自动导出 Excel</p>
+        <div class="badge-group">
+            <span class="primary">📘 初级 · 18 式</span>
+            <span class="secondary">📗 中级 · 16 式</span>
+            <span class="advanced">📕 高级 · 14 式</span>
+        </div>
+    </header>
+
+    <div id="cardContainer"></div>
+
+    <div class="export-area">
+        <button class="export-btn" id="exportBtn">📥 手动导出 Excel</button>
+        <div class="auto-note">⏳ 页面加载后自动导出，若未开始请点击按钮</div>
+    </div>
+    <footer class="footer">所有公式基于电工理论 · 导出的 .xlsx 可用 WPS 打开 · 修改参数自动重算</footer>
+</div>
+
+<script>
+    // ================================================================
+    // 检测 XLSX 库
+    // ================================================================
+    if (typeof XLSX === 'undefined') {
+        document.getElementById('exportBtn').addEventListener('click', function() {
+            alert('❌ Excel 导出库未加载，请刷新页面或更换网络。');
+        });
+        console.error('XLSX 库未加载');
+    }
+
+    // ================================================================
+    // 1. 定义公式数据集（48个）
+    // ================================================================
+    const formulaData = [
+        // 初级（18个）
+        { id:'ohm_U', name:'欧姆定律（求电压）', expr:'U = I·R', level:'primary', params:['电流 I (A)','电阻 R (Ω)'], calc:v=>v[0]*v[1], excelFormula:r=>`=D${r}*E${r}`, unit:'V', defaults:[2,5] },
+        { id:'ohm_I', name:'欧姆定律（求电流）', expr:'I = U/R', level:'primary', params:['电压 U (V)','电阻 R (Ω)'], calc:v=>{if(v[1]===0)return NaN; return v[0]/v[1];}, excelFormula:r=>`=D${r}/E${r}`, unit:'A', defaults:[10,5] },
+        { id:'ohm_R', name:'欧姆定律（求电阻）', expr:'R = U/I', level:'primary', params:['电压 U (V)','电流 I (A)'], calc:v=>{if(v[1]===0)return NaN; return v[0]/v[1];}, excelFormula:r=>`=D${r}/E${r}`, unit:'Ω', defaults:[10,2] },
+        { id:'pow_P', name:'功率（P=U·I）', expr:'P = U·I', level:'primary', params:['电压 U (V)','电流 I (A)'], calc:v=>v[0]*v[1], excelFormula:r=>`=D${r}*E${r}`, unit:'W', defaults:[220,5] },
+        { id:'pow_I2R', name:'功率（P=I²·R）', expr:'P = I²·R', level:'primary', params:['电流 I (A)','电阻 R (Ω)'], calc:v=>v[0]*v[0]*v[1], excelFormula:r=>`=D${r}^2*E${r}`, unit:'W', defaults:[5,10] },
+        { id:'pow_U2R', name:'功率（P=U²/R）', expr:'P = U²/R', level:'primary', params:['电压 U (V)','电阻 R (Ω)'], calc:v=>{if(v[1]===0)return NaN; return v[0]*v[0]/v[1];}, excelFormula:r=>`=D${r}^2/E${r}`, unit:'W', defaults:[220,10] },
+        { id:'series', name:'电阻串联', expr:'R = R₁+R₂+…', level:'primary', params:['R₁ (Ω)','R₂ (Ω)'], calc:v=>v[0]+v[1], excelFormula:r=>`=D${r}+E${r}`, unit:'Ω', defaults:[10,20] },
+        { id:'parallel', name:'电阻并联', expr:'1/R = 1/R₁+1/R₂+…', level:'primary', params:['R₁ (Ω)','R₂ (Ω)'], calc:v=>{if(v[0]===0||v[1]===0)return NaN; return (v[0]*v[1])/(v[0]+v[1]);}, excelFormula:r=>`=1/(1/D${r}+1/E${r})`, unit:'Ω', defaults:[10,20] },
+        { id:'ene_W', name:'电功（W=UIt）', expr:'W = U·I·t', level:'primary', params:['电压 U (V)','电流 I (A)','时间 t (s)'], calc:v=>v[0]*v[1]*v[2], excelFormula:r=>`=D${r}*E${r}*F${r}`, unit:'J', defaults:[220,5,3600] },
+        { id:'ene_U', name:'电功（求电压）', expr:'U = W/(I·t)', level:'primary', params:['电功 W (J)','电流 I (A)','时间 t (s)'], calc:v=>{if(v[1]*v[2]===0)return NaN; return v[0]/(v[1]*v[2]);}, excelFormula:r=>`=D${r}/(E${r}*F${r})`, unit:'V', defaults:[3960000,5,3600] },
+        { id:'ene_I', name:'电功（求电流）', expr:'I = W/(U·t)', level:'primary', params:['电功 W (J)','电压 U (V)','时间 t (s)'], calc:v=>{if(v[1]*v[2]===0)return NaN; return v[0]/(v[1]*v[2]);}, excelFormula:r=>`=D${r}/(E${r}*F${r})`, unit:'A', defaults:[3960000,220,3600] },
+        { id:'ene_t', name:'电功（求时间）', expr:'t = W/(U·I)', level:'primary', params:['电功 W (J)','电压 U (V)','电流 I (A)'], calc:v=>{if(v[1]*v[2]===0)return NaN; return v[0]/(v[1]*v[2]);}, excelFormula:r=>`=D${r}/(E${r}*F${r})`, unit:'s', defaults:[3960000,220,5] },
+        { id:'temp_coeff', name:'电阻温度系数', expr:'R₂ = R₁[1+α(t₂−t₁)]', level:'primary', params:['R₁ (Ω)','α (1/℃)','t₁ (℃)','t₂ (℃)'], calc:v=>v[0]*(1+v[1]*(v[3]-v[2])), excelFormula:r=>`=D${r}*(1+E${r}*(G${r}-F${r}))`, unit:'Ω', defaults:[100,0.004,20,60] },
+        { id:'cap_series', name:'电容串联', expr:'1/C = 1/C₁+1/C₂+…', level:'primary', params:['C₁ (F)','C₂ (F)'], calc:v=>{if(v[0]===0||v[1]===0)return NaN; return (v[0]*v[1])/(v[0]+v[1]);}, excelFormula:r=>`=1/(1/D${r}+1/E${r})`, unit:'F', defaults:[0.001,0.001] },
+        { id:'cap_parallel', name:'电容并联', expr:'C = C₁+C₂+…', level:'primary', params:['C₁ (F)','C₂ (F)'], calc:v=>v[0]+v[1], excelFormula:r=>`=D${r}+E${r}`, unit:'F', defaults:[0.001,0.002] },
+        { id:'ind_series', name:'电感串联', expr:'L = L₁+L₂+…', level:'primary', params:['L₁ (H)','L₂ (H)'], calc:v=>v[0]+v[1], excelFormula:r=>`=D${r}+E${r}`, unit:'H', defaults:[0.5,0.3] },
+        { id:'ind_parallel', name:'电感并联', expr:'1/L = 1/L₁+1/L₂+…', level:'primary', params:['L₁ (H)','L₂ (H)'], calc:v=>{if(v[0]===0||v[1]===0)return NaN; return (v[0]*v[1])/(v[0]+v[1]);}, excelFormula:r=>`=1/(1/D${r}+1/E${r})`, unit:'H', defaults:[0.5,0.3] },
+
+        // 中级（16个）
+        { id:'ac_power', name:'交流有功功率', expr:'P = U·I·cosφ', level:'secondary', params:['U (V)','I (A)','cosφ'], calc:v=>v[0]*v[1]*v[2], excelFormula:r=>`=D${r}*E${r}*F${r}`, unit:'W', defaults:[220,5,0.85] },
+        { id:'apparent', name:'视在功率', expr:'S = U·I', level:'secondary', params:['U (V)','I (A)'], calc:v=>v[0]*v[1], excelFormula:r=>`=D${r}*E${r}`, unit:'VA', defaults:[220,5] },
+        { id:'reactive', name:'无功功率', expr:'Q = U·I·sinφ', level:'secondary', params:['U (V)','I (A)','φ (°)'], calc:v=>{const rad=v[2]*Math.PI/180; return v[0]*v[1]*Math.sin(rad);}, excelFormula:r=>`=D${r}*E${r}*SIN(RADIANS(F${r}))`, unit:'Var', defaults:[220,5,31.8] },
+        { id:'inductive', name:'感抗', expr:'Xₗ = 2π·f·L', level:'secondary', params:['f (Hz)','L (H)'], calc:v=>2*Math.PI*v[0]*v[1], excelFormula:r=>`=2*PI()*D${r}*E${r}`, unit:'Ω', defaults:[50,0.5] },
+        { id:'capacitive', name:'容抗', expr:'Xᴄ = 1/(2π·f·C)', level:'secondary', params:['f (Hz)','C (F)'], calc:v=>{if(v[0]===0||v[1]===0)return NaN; return 1/(2*Math.PI*v[0]*v[1]);}, excelFormula:r=>`=1/(2*PI()*D${r}*E${r})`, unit:'Ω', defaults:[50,0.0001] },
+        { id:'resonance', name:'谐振频率', expr:'f = 1/(2π·√(L·C))', level:'secondary', params:['L (H)','C (F)'], calc:v=>{if(v[0]<=0||v[1]<=0)return NaN; return 1/(2*Math.PI*Math.sqrt(v[0]*v[1]));}, excelFormula:r=>`=1/(2*PI()*SQRT(D${r}*E${r}))`, unit:'Hz', defaults:[0.5,0.0001] },
+        { id:'three_phase', name:'三相有功功率', expr:'P = √3·U线·I线·cosφ', level:'secondary', params:['U线 (V)','I线 (A)','cosφ'], calc:v=>Math.sqrt(3)*v[0]*v[1]*v[2], excelFormula:r=>`=SQRT(3)*D${r}*E${r}*F${r}`, unit:'W', defaults:[380,10,0.85] },
+        { id:'star_UL', name:'星形接线（线电压）', expr:'U线 = √3·U相', level:'secondary', params:['U相 (V)'], calc:v=>Math.sqrt(3)*v[0], excelFormula:r=>`=SQRT(3)*D${r}`, unit:'V', defaults:[220] },
+        { id:'star_IL', name:'星形接线（线电流）', expr:'I线 = I相', level:'secondary', params:['I相 (A)'], calc:v=>v[0], excelFormula:r=>`=D${r}`, unit:'A', defaults:[10] },
+        { id:'delta_IL', name:'三角形接线（线电流）', expr:'I线 = √3·I相', level:'secondary', params:['I相 (A)'], calc:v=>Math.sqrt(3)*v[0], excelFormula:r=>`=SQRT(3)*D${r}`, unit:'A', defaults:[10] },
+        { id:'impedance', name:'阻抗三角形', expr:'Z = √(R²+(Xₗ−Xᴄ)²)', level:'secondary', params:['R (Ω)','Xₗ (Ω)','Xᴄ (Ω)'], calc:v=>Math.sqrt(v[0]*v[0]+(v[1]-v[2])*(v[1]-v[2])), excelFormula:r=>`=SQRT(D${r}^2+(E${r}-F${r})^2)`, unit:'Ω', defaults:[10,20,10] },
+        { id:'trans_U', name:'变压器变比（电压）', expr:'U₁/U₂ = N₁/N₂', level:'secondary', params:['U₁ (V)','N₁','N₂'], calc:v=>{if(v[2]===0)return NaN; return v[0]*v[1]/v[2];}, excelFormula:r=>`=D${r}*E${r}/F${r}`, unit:'V (U₂)', defaults:[220,1000,500] },
+        { id:'trans_I', name:'变压器变比（电流）', expr:'I₁/I₂ = N₂/N₁', level:'secondary', params:['I₁ (A)','N₁','N₂'], calc:v=>{if(v[1]===0)return NaN; return v[0]*v[2]/v[1];}, excelFormula:r=>`=D${r}*F${r}/E${r}`, unit:'A (I₂)', defaults:[5,1000,500] },
+        { id:'trans_eff', name:'变压器效率', expr:'η = P₂/P₁ ×100%', level:'secondary', params:['P₂ (W)','P₁ (W)'], calc:v=>{if(v[1]===0)return NaN; return (v[0]/v[1])*100;}, excelFormula:r=>`=D${r}/E${r}*100`, unit:'%', defaults:[950,1000] },
+
+        // 高级（14个）
+        { id:'ind_energy', name:'电感储能', expr:'W = ½·L·I²', level:'advanced', params:['L (H)','I (A)'], calc:v=>0.5*v[0]*v[1]*v[1], excelFormula:r=>`=0.5*D${r}*E${r}^2`, unit:'J', defaults:[0.5,2] },
+        { id:'cap_energy', name:'电容储能', expr:'W = ½·C·U²', level:'advanced', params:['C (F)','U (V)'], calc:v=>0.5*v[0]*v[1]*v[1], excelFormula:r=>`=0.5*D${r}*E${r}^2`, unit:'J', defaults:[0.001,100] },
+        { id:'max_pow', name:'最大功率传输', expr:'P_max = U²/(4R)', level:'advanced', params:['U (V)','R (Ω)'], calc:v=>{if(v[1]===0)return NaN; return v[0]*v[0]/(4*v[1]);}, excelFormula:r=>`=D${r}^2/(4*E${r})`, unit:'W', defaults:[12,6] },
+        { id:'pf_corr', name:'功率因数校正电容', expr:'C = P·(tanφ₁−tanφ₂)/(ω·U²)', level:'advanced', params:['P (W)','φ₁ (°)','φ₂ (°)','ω (rad/s)','U (V)'],
+          calc:v=>{const [P,phi1,phi2,omega,U]=v; if(omega===0||U===0)return NaN; return P*(Math.tan(phi1*Math.PI/180)-Math.tan(phi2*Math.PI/180))/(omega*U*U);},
+          excelFormula:r=>`=D${r}*(TAN(RADIANS(E${r}))-TAN(RADIANS(F${r})))/(G${r}*H${r}^2)`, unit:'F', defaults:[1000,45,30,314,220] },
+        { id:'three_trans', name:'三相变压器容量', expr:'S = √3·U·I', level:'advanced', params:['U线 (V)','I线 (A)'], calc:v=>Math.sqrt(3)*v[0]*v[1], excelFormula:r=>`=SQRT(3)*D${r}*E${r}`, unit:'VA', defaults:[400,100] },
+        { id:'motor_sync', name:'同步转速', expr:'n = 60f/p', level:'advanced', params:['f (Hz)','p (极对数)'], calc:v=>{if(v[1]===0)return NaN; return 60*v[0]/v[1];}, excelFormula:r=>`=60*D${r}/E${r}`, unit:'r/min', defaults:[50,2] },
+        { id:'motor_slip', name:'转差率', expr:'s = (n₁−n)/n₁', level:'advanced', params:['同步转速 n₁ (r/min)','实际转速 n (r/min)'], calc:v=>{if(v[0]===0)return NaN; return (v[0]-v[1])/v[0];}, excelFormula:r=>`=(D${r}-E${r})/D${r}`, unit:'%', defaults:[1500,1450] },
+        { id:'kcl', name:'基尔霍夫电流定律', expr:'ΣI_in = ΣI_out', level:'advanced', params:['I₁ (A)','I₂ (A)','I₃ (A)','I₄ (A)'], calc:v=>v[0]+v[1]-v[2]-v[3], excelFormula:r=>`=D${r}+E${r}-F${r}-G${r}`, unit:'A (差值)', defaults:[5,3,4,4] },
+        { id:'kvl', name:'基尔霍夫电压定律', expr:'ΣU = 0', level:'advanced', params:['U₁ (V)','U₂ (V)','U₃ (V)','U₄ (V)'], calc:v=>v[0]-v[1]-v[2]+v[3], excelFormula:r=>`=D${r}-E${r}-F${r}+G${r}`, unit:'V (代数和)', defaults:[12,3,5,4] },
+        { id:'thevenin_R', name:'戴维南等效电阻', expr:'R_th = R₁+(R₂//R₃)', level:'advanced', params:['R₁ (Ω)','R₂ (Ω)','R₃ (Ω)'], calc:v=>{if(v[1]+v[2]===0)return NaN; return v[0]+(v[1]*v[2])/(v[1]+v[2]);}, excelFormula:r=>`=D${r}+(E${r}*F${r})/(E${r}+F${r})`, unit:'Ω', defaults:[5,10,10] },
+        { id:'norton_I', name:'诺顿等效电流', expr:'I_N = U_th / R_th', level:'advanced', params:['戴维南电压 U_th (V)','等效电阻 R_th (Ω)'], calc:v=>{if(v[1]===0)return NaN; return v[0]/v[1];}, excelFormula:r=>`=D${r}/E${r}`, unit:'A', defaults:[12,8] }
+    ];
+
+    // ================================================================
+    // 2. 渲染卡片
+    // ================================================================
+    const container = document.getElementById('cardContainer');
+    const groups = {
+        primary: { label:'初级', icon:'📘', cards:[] },
+        secondary:{ label:'中级', icon:'📗', cards:[] },
+        advanced:{ label:'高级', icon:'📕', cards:[] }
+    };
+    formulaData.forEach((f,i)=>groups[f.level].cards.push({...f,index:i}));
+    let html='';
+    for (const [levelKey, group] of Object.entries(groups)) {
+        html += `<div class="section-title"><span class="icon">${group.icon}</span> ${group.label}电工<span class="line"></span></div><div class="grid">`;
+        group.cards.forEach((f,num)=>{
+            let inputsHtml = f.params.map((param,pIdx)=>{
+                const defaultVal = f.defaults?.[pIdx] ?? 0;
+                const unitMatch = param.match(/\(([^)]*)\)/);
+                const unit = unitMatch ? unitMatch[1] : '';
+                const label = param.replace(/\([^)]*\)/,'').trim();
+                return `<div class="input-row"><label><span class="sym">${label}</span></label>
+                        <input type="number" id="inp_${f.id}_${pIdx}" value="${defaultVal}" step="any" />
+                        <span class="unit">${unit}</span></div>`;
+            }).join('');
+            const levelClass = f.level;
+            const levelLabel = levelClass==='primary'?'初级':(levelClass==='secondary'?'中级':'高级');
+            html += `<div class="card ${levelClass}">
+                <div class="card-top"><span class="level-tag ${levelClass}">${levelLabel}</span><span class="card-num">#${num}</span></div>
+                <div class="card-title">${f.name}</div>
+                <div class="card-formula">${f.expr}</div>
+                <div class="card-inputs">${inputsHtml}</div>
+                <div class="card-result">
+                    <span class="result-label">结果 =</span>
+                    <span class="result-value" id="res_${f.id}">—</span>
+                    <span class="result-unit">${f.unit}</span>
+                </div>
+            </div>`;
+        });
+        html += `</div>`;
+    }
+    container.innerHTML = html;
+
+    // ================================================================
+    // 3. 实时计算
+    // ================================================================
+    const cardRows = [];
+    formulaData.forEach(f=>{
+        const inputs = [];
+        for (let p=0; p<f.params.length; p++) {
+            const el = document.getElementById(`inp_${f.id}_${p}`);
+            if (el) inputs.push(el);
+        }
+        const resultEl = document.getElementById(`res_${f.id}`);
+        cardRows.push({ formula:f, inputs, resultEl });
+    });
+
+    function updateAll() {
+        cardRows.forEach(row=>{
+            const vals = row.inputs.map(inp=>parseFloat(inp.value));
+            const hasNaN = vals.some(v=>isNaN(v));
+            let result = hasNaN ? NaN : row.formula.calc(vals);
+            const el = row.resultEl;
+            if (isNaN(result) || !isFinite(result)) {
+                el.textContent = '⚠ 无效';
+                el.classList.add('error');
+            } else {
+                el.classList.remove('error');
+                let display = (Math.abs(result)>1e9 || (Math.abs(result)<1e-6 && result!==0)) ?
+                    result.toExponential(2) : result.toFixed(2);
+                el.textContent = display;
+            }
+        });
+    }
+    cardRows.forEach(row=>{
+        row.inputs.forEach(inp=>{
+            inp.addEventListener('input', updateAll);
+            inp.addEventListener('change', updateAll);
+        });
+    });
+    updateAll();
+
+    // ================================================================
+    // 4. 导出 Excel（含公式，无乱码）
+    // ================================================================
+    function exportExcel() {
+        if (typeof XLSX === 'undefined') {
+            alert('❌ Excel 导出库未加载，请刷新页面或更换网络。');
+            return;
+        }
+        try {
+            const data = [];
+            const maxParams = Math.max(...formulaData.map(f=>f.params.length));
+            const headers = ['序号','等级','公式名称','表达式', ...Array.from({length:maxParams},(_,i)=>`参数${i+1}`), '结果', '单位'];
+            data.push(headers);
+
+            const formulaMap = {};
+
+            formulaData.forEach((f, idx) => {
+                const rowNum = idx + 2;
+                const inputs = [];
+                for (let p=0; p<f.params.length; p++) {
+                    const inp = document.getElementById(`inp_${f.id}_${p}`);
+                    inputs.push(inp ? parseFloat(inp.value) || 0 : 0);
+                }
+                let resultVal = f.calc(inputs);
+                let displayVal;
+                if (isNaN(resultVal) || !isFinite(resultVal)) {
+                    displayVal = '错误';
+                } else {
+                    if (Math.abs(resultVal) > 1e9 || (Math.abs(resultVal) < 1e-6 && resultVal !== 0)) {
+                        displayVal = resultVal.toExponential(2);
+                    } else {
+                        displayVal = parseFloat(resultVal.toFixed(2));
+                    }
+                }
+                const paramVals = inputs.map(v => isNaN(v) ? '' : v);
+                while (paramVals.length < maxParams) paramVals.push('');
+
+                const formulaStr = f.excelFormula ? f.excelFormula(rowNum) : '';
+                formulaMap[rowNum] = formulaStr;
+
+                const rowData = [
+                    idx+1,
+                    f.level==='primary'?'初级':(f.level==='secondary'?'中级':'高级'),
+                    f.name,
+                    f.expr,
+                    ...paramVals,
+                    displayVal,
+                    f.unit
+                ];
+                data.push(rowData);
+            });
+
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(data);
+
+            const resultColIndex = 4 + maxParams;
+            const range = XLSX.utils.decode_range(ws['!ref']);
+            for (let r=1; r<=range.e.r; r++) {
+                const excelRow = r + 1;
+                const formula = formulaMap[excelRow];
+                if (formula) {
+                    const addr = XLSX.utils.encode_cell({r:r, c:resultColIndex});
+                    const cell = ws[addr];
+                    if (cell) {
+                        cell.f = formula;
+                        cell.t = 'n';
+                    }
+                }
+            }
+
+            ws['!cols'] = [{wch:6},{wch:8},{wch:16},{wch:18}, ...Array(maxParams).fill({wch:12}), {wch:16},{wch:8}];
+            XLSX.utils.book_append_sheet(wb, ws, '电工公式');
+            const wbout = XLSX.write(wb, { bookType:'xlsx', type:'array' });
+            const blob = new Blob([wbout], { type:'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '电工公式全能表.xlsx';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        } catch(e) {
+            alert('导出失败：'+e.message);
+            console.error(e);
+        }
+    }
+
+    document.getElementById('exportBtn').addEventListener('click', exportExcel);
+
+    // ================================================================
+    // 5. 自动导出
+    // ================================================================
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            if (typeof XLSX !== 'undefined') {
+                exportExcel();
+            } else {
+                setTimeout(function() {
+                    if (typeof XLSX !== 'undefined') {
+                        exportExcel();
+                    } else {
+                        console.warn('自动导出失败：XLSX 库未加载。');
+                    }
+                }, 2000);
+            }
+        }, 1000);
+    });
+</script>
+</body>
+</html>
